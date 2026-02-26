@@ -1,0 +1,182 @@
+/* 1. Global Reset & Animated Background Overlay */
+body {
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    color: white;
+    
+    /* Animated gradient overlay on top of your image */
+    background: linear-gradient(45deg, rgba(10, 10, 30, 0.8), rgba(0, 0, 0, 0.5), rgba(30, 10, 30, 0.8)), 
+                url('home.jpg') no-repeat center center/cover;
+    background-size: 200% 200%, cover;
+    background-attachment: fixed;
+    animation: gradientShift 10s ease infinite;
+    overflow: hidden;
+}
+
+/* 2. Shimmering Title */
+h1 {
+    font-size: 3.5rem;
+    margin-bottom: 5px;
+    text-align: center;
+    /* Gradient Text Effect */
+    background: linear-gradient(to right, #00d4ff, #fff, #ff00ea);
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+    animation: fadeInDown 1s ease-out, shimmer 3s infinite linear;
+    background-size: 200% auto;
+    filter: drop-shadow(0 0 10px rgba(0, 212, 255, 0.4));
+}
+
+p {
+    font-size: 1.2rem;
+    opacity: 0.9;
+    letter-spacing: 1px;
+    animation: fadeIn 1.5s ease-out;
+}
+
+/* 3. Upgraded Glassmorphism Button Container */
+.buttons {
+    display: flex;
+    gap: 40px;
+    margin: 40px 0;
+    padding: 30px;
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+    border-radius: 50px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5),
+                inset 0 0 20px rgba(255, 255, 255, 0.05);
+    animation: floatContainer 6s ease-in-out infinite;
+}
+
+/* 4. The "Juicy" Buttons */
+button {
+    background: radial-gradient(circle, rgba(255,255,255,0.2) 0%, rgba(255,255,255,0) 70%);
+    border: 2px solid transparent;
+    border-radius: 50%;
+    width: 100px;
+    height: 100px;
+    font-size: 3.5rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    
+    /* Smooth transitions for all states */
+    transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    filter: drop-shadow(0 5px 15px rgba(0,0,0,0.4));
+}
+
+/* Hover State: Lift, Rotate, and Glow */
+button:hover {
+    transform: translateY(-15px) scale(1.15) rotate(15deg);
+    background: radial-gradient(circle, rgba(0, 212, 255, 0.3) 0%, rgba(0, 212, 255, 0) 70%);
+    border: 2px solid rgba(0, 212, 255, 0.5);
+    box-shadow: 0 0 20px rgba(0, 212, 255, 0.4),
+                inset 0 0 15px rgba(0, 212, 255, 0.4);
+    filter: drop-shadow(0 15px 20px rgba(0, 0, 0, 0.6));
+}
+
+/* Specific hover colors for each button */
+#rock:hover { border-color: #ff4e4e; box-shadow: 0 0 20px rgba(255, 78, 78, 0.4), inset 0 0 15px rgba(255, 78, 78, 0.4); background: radial-gradient(circle, rgba(255, 78, 78, 0.3) 0%, transparent 70%); }
+#paper:hover { border-color: #4eff8a; box-shadow: 0 0 20px rgba(78, 255, 138, 0.4), inset 0 0 15px rgba(78, 255, 138, 0.4); background: radial-gradient(circle, rgba(78, 255, 138, 0.3) 0%, transparent 70%); }
+#scissors:hover { border-color: #ffcf4e; box-shadow: 0 0 20px rgba(255, 207, 78, 0.4), inset 0 0 15px rgba(255, 207, 78, 0.4); background: radial-gradient(circle, rgba(255, 207, 78, 0.3) 0%, transparent 70%); }
+
+/* Active State (The Click): Squish effect */
+button:active {
+    transform: scale(0.8) translateY(10px);
+    filter: brightness(1.5);
+    box-shadow: inset 0 0 30px rgba(0, 0, 0, 0.8);
+    transition: all 0.1s ease; /* Instant snap down */
+}
+
+/* 5. Glowing Result Display Screen */
+#result {
+    height: 30px;
+    min-width: 300px;
+    text-align: center;
+    font-size: 1.5rem;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    padding: 15px 30px;
+    border-radius: 10px;
+    background: rgba(0, 0, 0, 0.6);
+    border-bottom: 3px solid #00d4ff;
+    color: #fff;
+    text-shadow: 0 0 10px #00d4ff;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+    transition: all 0.3s ease;
+}
+
+/* Make it flash slightly when hovered over as a fun extra interaction */
+#result:hover {
+    text-shadow: 0 0 20px #ff00ea, 0 0 30px #ff00ea;
+    border-bottom-color: #ff00ea;
+}
+
+/* 6. Neon Scoreboard */
+#scores {
+    margin-top: 30px;
+    padding: 15px 40px;
+    background: rgba(0, 0, 0, 0.4);
+    border-radius: 20px;
+    font-size: 1.2rem;
+    font-weight: 400;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.3);
+    display: flex;
+    gap: 30px;
+    align-items: center;
+}
+
+#user-score, #computer-score {
+    font-family: 'Courier New', Courier, monospace;
+    font-weight: 900;
+    font-size: 2.2rem;
+    color: #4eff8a; 
+    text-shadow: 0 0 10px #4eff8a;
+    background: rgba(0, 0, 0, 0.5);
+    padding: 5px 15px;
+    border-radius: 10px;
+    display: inline-block;
+}
+
+#computer-score {
+    color: #ff4e4e;
+    text-shadow: 0 0 10px #ff4e4e;
+}
+
+/* 7. Awesome Keyframe Animations */
+@keyframes fadeInDown {
+    from { opacity: 0; transform: translateY(-40px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes floatContainer {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-10px); }
+}
+
+@keyframes shimmer {
+    to { background-position: 200% center; }
+}
+
+@keyframes gradientShift {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
